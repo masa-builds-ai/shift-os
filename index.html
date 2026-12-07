@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1421">
+<title>SHIFT OS</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0c1421;
+  --card:#172538;
+  --input:#0c1421;
+  --text:#eef4ff;
+  --muted:#a9bdd5;
+  --border:#38516d;
+  --accent:#83b5ff;
+  --button-text:#0c1421;
+  --danger:#ff9b9b;
+  --success:#8ed9ae;
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f0f4f8;
+  --card:#ffffff;
+  --input:#f5f8fc;
+  --text:#172538;
+  --muted:#60738a;
+  --border:#ccd8e5;
+  --accent:#2764bc;
+  --button-text:#ffffff;
+  --danger:#b42332;
+  --success:#237748;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  -webkit-text-size-adjust:100%;
+}
+main{
+  max-width:600px;
+  margin:auto;
+  padding:24px 16px calc(40px + env(safe-area-inset-bottom));
+}
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+  margin-bottom:22px;
+}
+h1{
+  margin:0;
+  font-size:32px;
+  letter-spacing:1.5px;
+}
+h2{
+  font-size:19px;
+  margin:0 0 16px;
+}
+p{margin:8px 0}
+small,.muted{color:var(--muted)}
+.subtitle{
+  font-size:11px;
+  letter-spacing:1px;
+  margin-top:5px;
+  color:var(--muted);
+}
+.controls{
+  display:flex;
+  gap:6px;
+  flex-shrink:0;
+}
+button,input,select{
+  font:inherit;
+  border-radius:10px;
+  border:1px solid var(--border);
+  min-width:0;
+}
+button{
+  background:var(--accent);
+  color:var(--button-text);
+  font-weight:700;
+  padding:12px 15px;
+  cursor:pointer;
+}
+button.secondary{
+  background:transparent;
+  color:var(--text);
+}
+button.danger{
+  background:transparent;
+  color:var(--danger);
+}
+button.compact{
+  padding:8px 10px;
+  font-size:13px;
+}
+button:disabled{
+  opacity:.5;
+  cursor:default;
+}
+button:focus-visible,input:focus-visible,select:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+input,select{
+  display:block;
+  width:100%;
+  max-width:100%;
+  background:var(--input);
+  color:var(--text);
+  padding:12px;
+  min-height:47px;
+}
+input[type=date],input[type=time],input[type=month]{
+  -webkit-appearance:none;
+  appearance:none;
+  display:block;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+input::-webkit-date-and-time-value{
+  text-align:left;
+  min-width:0;
+}
+input[type=file]{
+  font-size:13px;
+}
+section{
+  background:var(--card);
+  border-radius:16px;
+  padding:17px;
+  margin:14px 0;
+  min-width:0;
+}
+label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+  margin:0 0 7px;
+}
+.field{
+  min-width:0;
+  margin:0 0 14px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.grid>*{min-width:0}
+.metric{
+  padding:12px;
+  background:var(--input);
+  border-radius:12px;
+  min-width:0;
+}
+.metric-label{
+  font-size:12px;
+  color:var(--muted);
+}
+.metric-value{
+  font-size:24px;
+  font-weight:750;
+  margin-top:7px;
+  overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+.money{
+  color:var(--accent);
+  font-weight:750;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+.earnings{
+  margin-top:12px;
+  padding:14px;
+  border-radius:12px;
+  background:var(--input);
+}
+.earnings-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:7px 0;
+}
+.earnings-row .money{
+  font-size:23px;
+  text-align:right;
+}
+.preview{
+  padding:14px;
+  background:var(--input);
+  border:1px solid var(--border);
+  border-radius:12px;
+  margin:4px 0 16px;
+}
+.preview .metric-value{font-size:23px}
+.full{width:100%}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+.actions button{flex:1}
+.shift{
+  background:var(--input);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  margin:12px 0;
+}
+.shift-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+}
+.shift-date{
+  color:var(--muted);
+  font-size:13px;
+}
+.shift-name{
+  font-size:17px;
+  font-weight:700;
+  overflow-wrap:anywhere;
+  margin:5px 0;
+}
+.shift-detail{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.7;
+}
+.shift .money{
+  font-size:20px;
+  text-align:right;
+}
+.status{
+  color:var(--success);
+  font-size:13px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+}
+.status.error{color:var(--danger)}
+.note{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+.empty{
+  padding:24px 8px;
+  text-align:center;
+  color:var(--muted);
+  font-size:14px;
+}
+footer{
+  text-align:center;
+  padding:16px 0;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+[hidden]{display:none!important}
+@media(max-width:360px){
+  h1{font-size:27px}
+  section{padding:13px}
+  .grid{gap:8px}
+  .metric-value{font-size:21px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>SHIFT OS</h1>
+    <div class="subtitle">WORK & EARNINGS TRACKER</div>
+    <small>v1.0.0</small>
+  </div>
+  <div class="controls">
+    <button id="language" class="secondary compact" type="button">JP</button>
+    <button id="theme" class="secondary compact" type="button" aria-label="Switch theme">☀</button>
+  </div>
+</header>
+
+<section>
+  <h2 data-i18n="overview">Monthly Overview</h2>
+  <div class="field">
+    <label for="month" data-i18n="month">Month</label>
+    <input id="month" type="month" required>
+  </div>
+  <div class="grid">
+    <div class="metric">
+      <div class="metric-label" data-i18n="workdays">Working Days</div>
+      <div class="metric-value" id="totalDays">0</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label" data-i18n="workingHours">Working Hours</div>
+      <div class="metric-value" id="totalHours">0h 00m</div>
+    </div>
+  </div>
+  <div class="earnings">
+    <div class="metric-label" data-i18n="estimated">Estimated Earnings</div>
+    <div id="totalMoney"></div>
+  </div>
+  <p class="note" data-i18n="grossNote">Before taxes and deductions. Different currencies are calculated separately.</p>
+</section>
+
+<section id="formSection">
+  <h2 id="formTitle">Add a Shift</h2>
+  <form id="shiftForm">
+    <div class="field">
+      <label for="workplace" data-i18n="workplace">Workplace</label>
+      <input id="workplace" maxlength="100" required autocomplete="off" data-placeholder="workplacePlaceholder" placeholder="Company or workplace">
+    </div>
+    <div class="field">
+      <label for="date" data-i18n="date">Date</label>
+      <input id="date" type="date" required>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="start" data-i18n="start">Start Time</label>
+        <input id="start" type="time" value="09:00" required>
+      </div>
+      <div class="field">
+        <label for="end" data-i18n="end">End Time</label>
+        <input id="end" type="time" value="18:00" required>
+      </div>
+    </div>
+    <div class="field">
+      <label for="breakMinutes" data-i18n="breakMinutes">Break (minutes)</label>
+      <input id="breakMinutes" type="number" inputmode="numeric" min="0" max="1439" step="1" value="60" required>
+    </div>
+    <div class="grid">
+      <div class="field">
+        <label for="rate" data-i18n="hourlyRate">Hourly Rate</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" max="100000000" step="0.01" placeholder="0" required>
+      </div>
+      <div class="field">
+        <label for="currency" data-i18n="currency">Currency</label>
+        <select id="currency"></select>
+      </div>
+    </div>
+    <p id="overnightNote" class="note" data-i18n="overnight" hidden>Overnight shift · Ends the next day</p>
+    <div class="preview">
+      <div class="grid">
+        <div>
+          <div class="metric-label" data-i18n="workingHours">Working Hours</div>
+          <div class="metric-value" id="previewHours">8h 00m</div>
+        </div>
+        <div>
+          <div class="metric-label" data-i18n="estimated">Estimated Earnings</div>
+          <div class="metric-value money" id="previewMoney">—</div>
+        </div>
+      </div>
+    </div>
+    <button id="saveButton" class="full" type="submit" data-i18n="saveShift">Save Shift</button>
+    <button id="cancelEdit" class="secondary full" type="button" style="margin-top:9px" data-i18n="cancel" hidden>Cancel</button>
+    <p id="formStatus" class="status" role="status"></p>
+  </form>
+</section>
+
+<section>
+  <h2 data-i18n="history">Shift History</h2>
+  <p id="historyCount" class="muted"></p>
+  <div id="history"></div>
+</section>
+
+<section>
+  <h2 data-i18n="settings">Settings</h2>
+  <button id="export" type="button" class="secondary full" data-i18n="export">Export Backup</button>
+  <div class="field" style="margin-top:16px">
+    <label for="import" data-i18n="restore">Restore Backup</label>
+    <input id="import" type="file" accept=".json,application/json">
+  </div>
+  <p class="note" data-i18n="storageNote">Your data is stored locally on this device. Export backups regularly.</p>
+  <p id="settingsStatus" class="status" role="status"></p>
+</section>
+
+<footer>
+  <div>100 Days of Building · DAY 8</div>
+  <div>Built with iPhone & AI</div>
+  <div>Build. Learn. Repeat.</div>
+</footer>
+</main>
+
+<script>
+'use strict';
+
+const $=id=>document.getElementById(id);
+const KEY='shift-os-v1';
+
+const currencies=[
+  'JPY','USD','EUR','GBP','PHP','KRW','CNY',
+  'TWD','HKD','SGD','AUD','CAD','NZD','INR',
+  'IDR','THB','VND','MYR','MMK','PKR','NOK',
+  'SEK','DKK','CHF','ARS','BRL','MXN','ZAR',
+  'AED','SAR','TRY'
+];
+
+const words={
+  en:{
+    overview:'Monthly Overview',
+    month:'Month',
+    workdays:'Working Days',
+    workingHours:'Working Hours',
+    estimated:'Estimated Earnings',
+    grossNote:'Before taxes and deductions. Different currencies are calculated separately.',
+    addShift:'Add a Shift',
+    editShift:'Edit Shift',
+    workplace:'Workplace',
+    workplacePlaceholder:'Company or workplace',
+    date:'Date',
+    start:'Start Time',
+    end:'End Time',
+    breakMinutes:'Break (minutes)',
+    hourlyRate:'Hourly Rate',
+    currency:'Currency',
+    overnight:'Overnight shift · Ends the next day',
+    saveShift:'Save Shift',
+    updateShift:'Update Shift',
+    cancel:'Cancel',
+    history:'Shift History',
+    noShifts:'No shifts recorded for this month.',
+    shifts:'shifts',
+    edit:'Edit',
+    delete:'Delete',
+    confirmDelete:'Delete this shift?',
+    saved:'Shift saved.',
+    updated:'Shift updated.',
+    deleted:'Shift deleted.',
+    invalid:'Check your times, break duration and hourly rate.',
+    workplaceRequired:'Enter a workplace.',
+    break:'Break',
+    rate:'Hourly rate',
+    settings:'Settings',
+    export:'Export Backup',
+    restore:'Restore Backup',
+    storageNote:'Your data is stored locally on this device. Export backups regularly.',
+    restoreConfirm:'Restore this backup? Current records and settings will be replaced.',
+    restored:'Backup restored.',
+    invalidBackup:'Invalid backup file. Existing data has not been changed.',
+    storageError:'Unable to save data. Existing records have not been changed.',
+    loadError:'Unable to load existing data. Saving is disabled to protect your records.',
+    changed:'Data changed in another window. Reopen SHIFT OS before saving.',
+    exportReady:'Backup export requested.',
+    theme:'Switch theme',
+    minutes:'min',
+    unsaved:'Discard unsaved changes?'
+  },
+  ja:{
+    overview:'月間サマリー',
+    month:'対象月',
+    workdays:'勤務日数',
+    workingHours:'実働時間',
+    estimated:'給与概算',
+    grossNote:'税金・保険料などの控除前の金額です。異なる通貨は別々に集計します。',
+    addShift:'勤務を追加',
+    editShift:'勤務を編集',
+    workplace:'勤務先',
+    workplacePlaceholder:'会社名・勤務先',
+    date:'勤務日',
+    start:'開始時刻',
+    end:'終了時刻',
+    breakMinutes:'休憩時間（分）',
+    hourlyRate:'時給',
+    currency:'通貨',
+    overnight:'夜勤・翌日に終了',
+    saveShift:'勤務を保存',
+    updateShift:'変更を保存',
+    cancel:'キャンセル',
+    history:'勤務履歴',
+    noShifts:'この月の勤務記録はありません。',
+    shifts:'件',
+    edit:'編集',
+    delete:'削除',
+    confirmDelete:'この勤務記録を削除しますか？',
+    saved:'勤務を保存しました。',
+    updated:'勤務記録を更新しました。',
+    deleted:'勤務記録を削除しました。',
+    invalid:'勤務時刻・休憩時間・時給を確認してください。',
+    workplaceRequired:'勤務先を入力してください。',
+    break:'休憩',
+    rate:'時給',
+    settings:'設定',
+    export:'バックアップを書き出す',
+    restore:'バックアップを復元',
+    storageNote:'データはこの端末内に保存されます。定期的にバックアップしてください。',
+    restoreConfirm:'バックアップを復元しますか？現在の記録と設定が置き換わります。',
+    restored:'バックアップを復元しました。',
+    invalidBackup:'無効なバックアップです。既存データは変更されていません。',
+    storageError:'保存できませんでした。既存の記録は変更されていません。',
+    loadError:'既存データを読み込めませんでした。データ保護のため保存を停止しました。',
+    changed:'別の画面でデータが変更されました。SHIFT OSを開き直してください。',
+    exportReady:'バックアップの書き出しを開始しました。',
+    theme:'テーマ切替',
+    minutes:'分',
+    unsaved:'未保存の変更を破棄しますか？'
+  }
+};
+
+const initialState=()=>({
+  version:1,
+  lang:'en',
+  theme:'dark',
+  currency:'JPY',
+  shifts:[]
+});
+
+let state=initialState();
+let storedRaw=null;
+let blocked=false;
+let editingId=null;
+let formBaseline='';
+
+function t(key){
+  return words[state.lang][key]||key;
+}
+
+function locale(){
+  return state.lang==='ja'?'ja-JP':'en-US';
+}
+
+function localDate(d=new Date()){
+  return [
+    d.getFullYear(),
+    String(d.getMonth()+1).padStart(2,'0'),
+    String(d.getDate()).padStart(2,'0')
+  ].join('-');
+}
+
+function validDate(value){
+  if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;
+  const timestamp=Date.parse(value);
+  return Number.isFinite(timestamp)&&
+    new Date(timestamp).toISOString().slice(0,10)===value;
+}
+
+function validTime(value){
+  return typeof value==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+}
+
+function timeMinutes(value){
+  if(!validTime(value))return NaN;
+  const [h,m]=value.split(':').map(Number);
+  return h*60+m;
+}
+
+function calculate(start,end,breakMinutes,rate){
+  const a=timeMinutes(start);
+  const b=timeMinutes(end);
+
+  if(!Number.isFinite(a)||!Number.isFinite(b)||a===b)return null;
+  if(!Number.isInteger(breakMinutes)||breakMinutes<0)return null;
+  if(!Number.isFinite(rate)||rate<0||rate>100000000)return null;
+
+  const overnight=b<a;
+  const duration=(overnight?b+1440:b)-a;
+
+  if(breakMinutes>=duration)return null;
+
+  const minutes=duration-breakMinutes;
+
+  return {
+    minutes,
+    overnight,
+    earnings:minutes/60*rate
+  };
+}
+
+function validShift(s){
+  return s&&
+    typeof s.id==='string'&&s.id.length>0&&
+    typeof s.workplace==='string'&&
+    s.workplace.trim().length>0&&
+    s.workplace.length<=100&&
+    validDate(s.date)&&
+    currencies.includes(s.currency)&&
+    calculate(s.start,s.end,s.breakMinutes,s.rate)!==null;
+}
+
+function validState(x){
+  return x&&x.version===1&&
+    ['en','ja'].includes(x.lang)&&
+    ['dark','light'].includes(x.theme)&&
+    currencies.includes(x.currency)&&
+    Array.isArray(x.shifts)&&
+    x.shifts.every(validShift)&&
+    new Set(x.shifts.map(s=>s.id)).size===x.shifts.length;
+}
+
+try{
+  storedRaw=localStorage.getItem(KEY);
+  if(storedRaw!==null){
+    const parsed=JSON.parse(storedRaw);
+    if(!validState(parsed))throw new Error('Invalid data');
+    state=parsed;
+  }
+}catch(error){
+  blocked=true;
+}
+
+function status(id,message,error=false){
+  const el=$(id);
+  el.textContent=message;
+  el.classList.toggle('error',error);
+}
+
+function persist(next){
+  if(blocked){
+    status('settingsStatus',t('loadError'),true);
+    alert(t('loadError'));
+    return false;
+  }
+
+  try{
+    if(localStorage.getItem(KEY)!==storedRaw){
+      alert(t('changed'));
+      return false;
+    }
+
+    if(!validState(next))throw new Error('Invalid data');
+
+    const raw=JSON.stringify(next);
+    localStorage.setItem(KEY,raw);
+
+    storedRaw=raw;
+    state=next;
+    return true;
+  }catch(error){
+    alert(t('storageError'));
+    return false;
+  }
+}
+
+function durationText(minutes){
+  const h=Math.floor(minutes/60);
+  const m=minutes%60;
+  return state.lang==='ja'
+    ?`${h}時間 ${m}分`
+    :`${h}h ${String(m).padStart(2,'0')}m`;
+}
+
+function moneyText(amount,currency){
+  return new Intl.NumberFormat(locale(),{
+    style:'currency',
+    currency
+  }).format(amount);
+}
+
+function localizedDate(value){
+  const [y,m,d]=value.split('-').map(Number);
+  return new Date(y,m-1,d).toLocaleDateString(locale(),{
+    year:'numeric',
+    month:'short',
+    day:'numeric',
+    weekday:'short'
+  });
+}
+
+function fillCurrencies(){
+  const current=$('currency').value||state.currency;
+  $('currency').replaceChildren();
+
+  currencies.forEach(code=>{
+    const option=document.createElement('option');
+    option.value=code;
+
+    let name=code;
+
+    try{
+      name=new Intl.DisplayNames([locale()],{
+        type:'currency'
+      }).of(code)||code;
+    }catch(error){}
+
+    option.textContent=`${code} — ${name}`;
+    $('currency').append(option);
+  });
+
+  $('currency').value=currencies.includes(current)
+    ?current:state.currency;
+}
+
+function formData(){
+  return {
+    workplace:$('workplace').value.trim(),
+    date:$('date').value,
+    start:$('start').value,
+    end:$('end').value,
+    breakMinutes:$('breakMinutes').value===''
+      ?NaN:Number($('breakMinutes').value),
+    rate:$('rate').value===''
+      ?NaN:Number($('rate').value),
+    currency:$('currency').value
+  };
+}
+
+function formSignature(){
+  return JSON.stringify(formData());
+}
+
+function discardOK(){
+  return formSignature()===formBaseline||confirm(t('unsaved'));
+}
+
+function refreshPreview(){
+  const s=formData();
+  const durationOnly=calculate(s.start,s.end,s.breakMinutes,0);
+  const result=calculate(s.start,s.end,s.breakMinutes,s.rate);
+
+  $('previewHours').textContent=durationOnly
+    ?durationText(durationOnly.minutes):'—';
+
+  $('previewMoney').textContent=result
+    ?moneyText(result.earnings,s.currency):'—';
+
+  $('overnightNote').hidden=!(durationOnly&&durationOnly.overnight);
+}
+
+function renderSummary(shifts){
+  const days=new Set(shifts.map(s=>s.date)).size;
+  let minutes=0;
+  const totals=new Map();
+
+  shifts.forEach(s=>{
+    const result=calculate(s.start,s.end,s.breakMinutes,s.rate);
+    if(!result)return;
+
+    minutes+=result.minutes;
+
+    totals.set(
+      s.currency,
+      (totals.get(s.currency)||0)+result.earnings
+    );
+  });
+
+  $('totalDays').textContent=days;
+  $('totalHours').textContent=durationText(minutes);
+  $('totalMoney').replaceChildren();
+
+  if(!totals.size)totals.set(state.currency,0);
+
+  [...totals.entries()].sort((a,b)=>a[0].localeCompare(b[0]))
+  .forEach(([currency,total])=>{
+    const row=document.createElement('div');
+    row.className='earnings-row';
+
+    const label=document.createElement('small');
+    label.textContent=currency;
+
+    const value=document.createElement('span');
+    value.className='money';
+    value.textContent=moneyText(total,currency);
+
+    row.append(label,value);
+    $('totalMoney').append(row);
+  });
+}
+
+function makeButton(label,css,handler){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className=css;
+  button.textContent=label;
+  button.onclick=handler;
+  button.disabled=blocked;
+  return button;
+}
+
+function renderHistory(shifts){
+  const box=$('history');
+  box.replaceChildren();
+
+  $('historyCount').textContent=state.lang==='ja'
+    ?`${shifts.length}件`
+    :`${shifts.length} ${t('shifts')}`;
+
+  if(!shifts.length){
+    const p=document.createElement('div');
+    p.className='empty';
+    p.textContent=t('noShifts');
+    box.append(p);
+    return;
+  }
+
+  shifts.forEach(s=>{
+    const result=calculate(
+      s.start,s.end,s.breakMinutes,s.rate
+    );
+
+    if(!result)return;
+
+    const item=document.createElement('article');
+    item.className='shift';
+
+    const header=document.createElement('div');
+    header.className='shift-header';
+
+    const left=document.createElement('div');
+    left.style.minWidth='0';
+
+    const date=document.createElement('div');
+    date.className='shift-date';
+    date.textContent=localizedDate(s.date);
+
+    const name=document.createElement('div');
+    name.className='shift-name';
+    name.textContent=s.workplace;
+
+    left.append(date,name);
+
+    const amount=document.createElement('div');
+    amount.className='money';
+    amount.textContent=moneyText(result.earnings,s.currency);
+
+    header.append(left,amount);
+
+    const detail=document.createElement('div');
+    detail.className='shift-detail';
+
+    const line1=document.createElement('div');
+    line1.textContent=
+      `${s.start} – ${s.end}${result.overnight?' (+1 day)':''}`
+      .replace('+1 day',state.lang==='ja'?'翌日':'+1 day');
+
+    const line2=document.createElement('div');
+    line2.textContent=
+      `${durationText(result.minutes)} · ${t('break')}: ${s.breakMinutes}${state.lang==='ja'?'分':' min'}`;
+
+    const line3=document.createElement('div');
+    line3.textContent=
+      `${t('rate')}: ${moneyText(s.rate,s.currency)}`;
+
+    detail.append(line1,line2,line3);
+
+    const actions=document.createElement('div');
+    actions.className='actions';
+
+    actions.append(
+      makeButton(t('edit'),'secondary compact',()=>editShift(s.id)),
+      makeButton(t('delete'),'danger compact',()=>deleteShift(s.id))
+    );
+
+    item.append(header,detail,actions);
+    box.append(item);
+  });
+}
+
+function render(){
+  const month=$('month').value;
+
+  const shifts=state.shifts
+    .filter(s=>s.date.startsWith(month+'-'))
+    .slice()
+    .sort((a,b)=>
+      b.date.localeCompare(a.date)||
+      b.start.localeCompare(a.start)
+    );
+
+  renderSummary(shifts);
+  renderHistory(shifts);
+  refreshPreview();
+}
+
+function applySettings(){
+  document.documentElement.lang=state.lang;
+  document.documentElement.dataset.theme=state.theme;
+
+  document.querySelector('meta[name="theme-color"]')
+    .setAttribute('content',
+      state.theme==='dark'?'#0c1421':'#f0f4f8'
+    );
+
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    el.textContent=t(el.dataset.i18n);
+  });
+
+  document.querySelectorAll('[data-placeholder]').forEach(el=>{
+    el.placeholder=t(el.dataset.placeholder);
+  });
+
+  $('language').textContent=state.lang==='en'?'JP':'EN';
+  $('theme').textContent=state.theme==='dark'?'☀':'☾';
+  $('theme').setAttribute('aria-label',t('theme'));
+
+  $('formTitle').textContent=t(
+    editingId===null?'addShift':'editShift'
+  );
+
+  $('saveButton').textContent=t(
+    editingId===null?'saveShift':'updateShift'
+  );
+
+  $('cancelEdit').hidden=editingId===null;
+
+  fillCurrencies();
+
+  $('saveButton').disabled=blocked;
+  $('export').disabled=blocked;
+  $('import').disabled=blocked;
+  $('language').disabled=blocked;
+  $('theme').disabled=blocked;
+
+  render();
+}
+
+function resetForm(date=localDate()){
+  editingId=null;
+
+  $('workplace').value='';
+  $('date').value=date;
+  $('start').value='09:00';
+  $('end').value='18:00';
+  $('breakMinutes').value='60';
+  $('rate').value='';
+  $('currency').value=state.currency;
+
+  status('formStatus','');
+
+  formBaseline=formSignature();
+
+  applySettings();
+}
+
+function editShift(id){
+  const s=state.shifts.find(item=>item.id===id);
+
+  if(!s||!discardOK())return;
+
+  editingId=id;
+
+  $('workplace').value=s.workplace;
+  $('date').value=s.date;
+  $('start').value=s.start;
+  $('end').value=s.end;
+  $('breakMinutes').value=s.breakMinutes;
+  $('rate').value=s.rate;
+  $('currency').value=s.currency;
+
+  formBaseline=formSignature();
+
+  status('formStatus','');
+  applySettings();
+
+  $('formSection').scrollIntoView({
+    behavior:'smooth',
+    block:'start'
+  });
+}
+
+function deleteShift(id){
+  if(!confirm(t('confirmDelete')))return;
+
+  const next={
+    ...state,
+    shifts:state.shifts.filter(s=>s.id!==id)
+  };
+
+  if(persist(next)){
+    if(editingId===id)resetForm();
+
+    render();
+    status('formStatus',t('deleted'));
+  }
+}
+
+$('shiftForm').addEventListener('submit',event=>{
+  event.preventDefault();
+
+  const s=formData();
+
+  if(!s.workplace){
+    status('formStatus',t('workplaceRequired'),true);
+    return;
+  }
+
+  if(!validDate(s.date)||
+    !currencies.includes(s.currency)||
+    !calculate(s.start,s.end,s.breakMinutes,s.rate)){
+    status('formStatus',t('invalid'),true);
+    return;
+  }
+
+  const wasEditing=editingId!==null;
+
+  const id=editingId||
+    (typeof crypto.randomUUID==='function'
+      ?crypto.randomUUID()
+      :Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+
+  const record={...s,id};
+
+  const next={
+    ...state,
+    currency:s.currency,
+    shifts:wasEditing
+      ?state.shifts.map(old=>old.id===id?record:old)
+      :[...state.shifts,record]
+  };
+
+  if(persist(next)){
+    $('month').value=s.date.slice(0,7);
+    resetForm(s.date);
+    $('workplace').value=s.workplace;
+    $('start').value=s.start;
+    $('end').value=s.end;
+    $('breakMinutes').value=s.breakMinutes;
+    $('rate').value=s.rate;
+    $('currency').value=s.currency;
+    formBaseline=formSignature();
+
+    render();
+
+    status(
+      'formStatus',
+      t(wasEditing?'updated':'saved')
+    );
+  }
+});
+
+$('cancelEdit').onclick=()=>{
+  if(discardOK())resetForm();
+};
+
+$('shiftForm').addEventListener('input',()=>{
+  refreshPreview();
+  status('formStatus','');
+});
+
+$('currency').addEventListener('change',refreshPreview);
+
+$('month').onchange=()=>{
+  if(!$('month').value){
+    $('month').value=localDate().slice(0,7);
+  }
+  render();
+};
+
+$('language').onclick=()=>{
+  const next={
+    ...state,
+    lang:state.lang==='en'?'ja':'en'
+  };
+
+  if(persist(next)){
+    status('formStatus','');
+    status('settingsStatus','');
+    applySettings();
+  }
+};
+
+$('theme').onclick=()=>{
+  const next={
+    ...state,
+    theme:state.theme==='dark'?'light':'dark'
+  };
+
+  if(persist(next))applySettings();
+};
+
+$('export').onclick=()=>{
+  if(blocked)return;
+
+  const now=new Date();
+
+  const clock=[
+    now.getHours(),
+    now.getMinutes(),
+    now.getSeconds()
+  ].map(v=>String(v).padStart(2,'0')).join('');
+
+  const filename=
+    `shift-os-backup-${localDate(now)}-${clock}.json`;
+
+  const blob=new Blob(
+    [JSON.stringify(state,null,2)],
+    {type:'application/json'}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+
+  a.href=url;
+  a.download=filename;
+
+  document.body.append(a);
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+
+  status('settingsStatus',t('exportReady'));
+};
+
+$('import').onchange=async event=>{
+  const file=event.target.files[0];
+
+  if(!file)return;
+
+  try{
+    const next=JSON.parse(await file.text());
+
+    if(!validState(next)){
+      status('settingsStatus',t('invalidBackup'),true);
+      return;
+    }
+
+    if(!discardOK())return;
+    if(!confirm(t('restoreConfirm')))return;
+
+    if(persist(next)){
+      $('month').value=localDate().slice(0,7);
+      resetForm();
+      status('settingsStatus',t('restored'));
+    }
+  }catch(error){
+    status('settingsStatus',t('invalidBackup'),true);
+  }finally{
+    event.target.value='';
+  }
+};
+
+$('month').value=localDate().slice(0,7);
+
+fillCurrencies();
+resetForm();
+
+if(blocked){
+  status('settingsStatus',t('loadError'),true);
+}
+</script>
+</body>
+</html>
